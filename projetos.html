@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onde encontrar os jogos/apps/sites | KZ Games BR</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cta-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 2.6rem;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff2a2a, #991b1b, #ff2a2a);
+      background-size: 200% 200%;
+      border: 2px solid #ff6b6b;
+      box-shadow: 0 0 25px rgba(255, 42, 42, 0.55), 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulseGlow 2.2s infinite ease-in-out, gradientShift 4s infinite linear;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: 0 0 40px rgba(255, 42, 42, 0.9), 0 14px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .cta-btn:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(255, 42, 42, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 38px rgba(255, 42, 42, 0.85), 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .info-link {
+      color: var(--accent);
+      word-break: break-all;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .info-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <header class="navbar">
+    <div class="logo">KZ <span>GAMES BR</span></div>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#frentes">O que fazemos</a>
+      <a href="index.html#equipe">Equipe</a>
+      <a href="projetos.html" style="color: var(--accent);">Jogos/Apps/Sites</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="themeToggle" aria-label="Alternar tema">🌙</button>
+      <button id="menuToggle" class="menu-btn" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 6rem; min-height: 75vh;">
+      <div class="section-header" style="text-align: center;">
+        <span class="tag">// REPOSITÓRIO OFICIAL</span>
+        <h1>Onde encontrar os jogos/apps/sites</h1>
+      </div>
+
+      <div class="about-box" style="max-width: 780px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+        <p style="margin-bottom: 1rem;">
+          Nossos projetos serão encontrados no
+          <a
+            href="https://github.com/KZGamesBr/Apps-jogos-e-sites/releases/tag/Pojects"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="info-link"
+          >
+            https://github.com/KZGamesBr/Apps-jogos-e-sites/releases/tag/Pojects
+          </a>
+        </p>
+        <p>
+          <strong>Motivo:</strong> nosso site oficial ficará completamente desorganizado se colocarmos nossos projetos misturados. Nós sempre pensamos na organização para que os usuários possam se locomover pelo site.
+        </p>
+      </div>
+
+      <div class="cta-wrapper">
+        <a
+          href="https://github.com/KZGamesBr/Apps-jogos-e-sites/releases/tag/Pojects"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn"
+        >
+          🚀 Acessar Jogos, Apps e Sites agora
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 <strong>KZ Games BR</strong> — Feito por 4 amigos • Vermelho &amp; Preto</p>
+  </footer>
+
+  <script>
+    // Alternância de tema
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('kz-theme');
+
+    if (savedTheme === 'light') {
+      document.body.classList.add('light');
+      themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      themeToggle.textContent = isLight ? '☀️' : '🌙';
+      localStorage.setItem('kz-theme', isLight ? 'light' : 'dark');
+    });
+
+    // Menu mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Fundo animado de partículas vermelhas
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5
+      });
+    }
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 42, 42, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(255, 42, 42, ${0.15 * (1 - dist / 120)})`;
+            ctx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+  </script>
+</body>
+</html>

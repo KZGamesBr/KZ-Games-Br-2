@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KZ Games BR | Jogos, Apps, Sites & IA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <header class="navbar">
+    <div class="logo">KZ <span>GAMES BR</span></div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#frentes">O que fazemos</a>
+      <a href="#equipe">Equipe</a>
+      <a href="projetos.html">Jogos/Apps/Sites</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="themeToggle" aria-label="Alternar tema">🌙</button>
+      <button id="menuToggle" class="menu-btn" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <span class="badge">⚡ EQUIPE INDIE DE 4 AMIGOS</span>
+        <h1>
+          Criamos <span id="typewriter" class="neon-text"></span><span class="cursor">|</span>
+        </h1>
+        <p>
+          Desenvolvimento de software com identidade própria. Unimos código, criatividade,
+          trabalho em equipe e inteligência artificial para tirar ideias do papel em várias plataformas.
+        </p>
+        <div class="hero-buttons">
+          <a href="#frentes" class="btn primary">Explorar a KZ</a>
+          <a href="#contato" class="btn secondary">Fale com a gente</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section reveal">
+      <div class="section-header">
+        <span class="tag">// QUEM SOMOS</span>
+        <h2>Paixão por código e evolução constante</h2>
+      </div>
+      <div class="about-box">
+        <p>
+          A <strong>KZ Games BR</strong> é uma equipe formada por quatro amigos apaixonados por
+          desenvolvimento de software. Juntos, criamos jogos, aplicativos, sites e outras experiências
+          digitais para diferentes plataformas. Acreditamos na criatividade, no trabalho em equipe e
+          no aprendizado contínuo, usando IA como ferramenta para acelerar ideias e aprimorar cada lançamento.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number">04</span>
+          <span class="stat-label">Devs &amp; Criadores</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Identidade Própria</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">IA</span>
+          <span class="stat-label">No nosso fluxo criativo</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="frentes" class="section reveal">
+      <div class="section-header">
+        <span class="tag">// O QUE FAZEMOS</span>
+        <h2>Nossas frentes de criação</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">🎮</div>
+          <h3>Jogos</h3>
+          <p>Experiências interativas e mecânicas criativas pensadas para divertir e marcar jogadores.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">📱</div>
+          <h3>Aplicativos</h3>
+          <p>Apps práticos, rápidos e intuitivos desenvolvidos para resolver problemas reais no dia a dia.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🌐</div>
+          <h3>Sites &amp; Web</h3>
+          <p>Páginas modernas, responsivas e interativas construídas com foco em visual e desempenho.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🤖</div>
+          <h3>Inteligência Artificial</h3>
+          <p>Usamos IA como aliada para testar ideias, agilizar processos e elevar a qualidade de cada projeto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe" class="section reveal">
+      <div class="section-header">
+        <span class="tag">// A EQUIPE</span>
+        <h2>Os 4 amigos por trás da KZ</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="macio.jpg" alt="Macio" class="avatar-img" />
+          <h3>Macio</h3>
+          <span class="role">CEO, Programador &amp; Modelador</span>
+        </div>
+        <div class="team-card">
+          <img src="rian.jpg" alt="Rian" class="avatar-img" />
+          <h3>Rian</h3>
+          <span class="role">Marketing</span>
+        </div>
+        <div class="team-card">
+          <img src="isaias.jpg" alt="Isaías" class="avatar-img" />
+          <h3>Isaías</h3>
+          <span class="role">Texturizador</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar">WA</div>
+          <h3>Walter</h3>
+          <span class="role">Roteirista</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section reveal">
+      <div class="section-header">
+        <span class="tag">// CONTATO</span>
+        <h2>Fale com a KZ Games BR</h2>
+      </div>
+      <div class="contact-wrapper">
+        <form id="contactForm" class="contact-form">
+          <input type="text" id="nome" placeholder="Seu nome" required />
+          <input type="email" id="emailUsuario" placeholder="Seu e-mail" required />
+          <input type="text" id="assunto" placeholder="Assunto (ex: ideia, parceria, feedback)" required />
+          <textarea id="mensagem" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+          <button type="submit" class="btn primary">Enviar por e-mail</button>
+          <p id="formFeedback" class="feedback"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 <strong>KZ Games BR</strong> — Feito por 4 amigos • Vermelho &amp; Preto</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
